@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>জমজম থ্রি পিস — অর্ডার করুন</title>
+
+  <style>
+      .logo{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  overflow:hidden;
+  background:#1f2937;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+    :root{
+      --bg:#0b1020;
+      --card:#121a33;
+      --muted:#93a4c7;
+      --text:#e9efff;
+      --accent:#22c55e;
+      --accent2:#60a5fa;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans Bengali", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(96,165,250,.25), transparent 60%),
+                  radial-gradient(900px 500px at 90% 0%, rgba(34,197,94,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex;gap:10px;align-items:center;
+    }
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(96,165,250,1), rgba(34,197,94,1));
+      box-shadow: var(--shadow);
+    }
+    .brand h1{font-size:16px;margin:0;line-height:1.2}
+    .brand p{margin:0;color:var(--muted);font-size:12px}
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+      margin-top:10px;
+    }
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr; }
+    }
+
+    .card{
+      background: rgba(18,26,51,.85);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-left{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      width:max-content;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(96,165,250,.15);
+      border: 1px solid rgba(96,165,250,.35);
+      color:#cfe6ff;
+      font-size:12px;
+    }
+    .headline{
+      font-size:28px;
+      margin:0;
+      line-height:1.2;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.6;
+    }
+    .price-row{
+      display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+      margin-top:6px;
+    }
+    .price{
+      font-size:26px;font-weight:800;
+      color:#d7ffe5;
+    }
+    .strike{
+      color:rgba(233,239,255,.5);
+      text-decoration:line-through;
+      font-size:14px;
+    }
+    .pill{
+      padding:6px 10px;border-radius:999px;
+      background: rgba(245,158,11,.15);
+      border:1px solid rgba(245,158,11,.35);
+      color:#ffe6b7;
+      font-size:12px;
+    }
+
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .btn{
+      border:0;cursor:pointer;
+      padding:12px 14px;border-radius:14px;
+      font-weight:700;
+      display:inline-flex;align-items:center;gap:10px;
+      transition:.2s transform, .2s opacity;
+      text-decoration:none;
+    }
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:linear-gradient(135deg, var(--accent), #16a34a); color:#07150c}
+    .btn-outline{background:transparent;border:1px solid rgba(255,255,255,.16);color:var(--text)}
+    .btn-primary:hover,.btn-outline:hover{opacity:.92}
+
+    .hero-right{
+      display:flex;flex-direction:column;
+    }
+    .preview{
+      position:relative;
+      aspect-ratio: 4/3;
+      background:#0b1228;
+    }
+    .preview img{
+      width:100%;height:100%;object-fit:cover;display:block;
+    }
+    .preview .tag{
+      position:absolute;left:12px;top:12px;
+      padding:8px 10px;
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:999px;
+      font-size:12px;color:#fff;
+      backdrop-filter: blur(6px);
+    }
+    .mini{
+      padding:12px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .mini div{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;
+      padding:10px;
+      font-size:12px;
+      color:var(--muted);
+      line-height:1.5;
+    }
+
+    .section-title{
+      margin:24px 0 10px;
+      font-size:16px;
+      color:#cfe0ff;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;
+    }
+    .section-title small{color:var(--muted);font-weight:500}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+    }
+    @media (max-width:900px){ .grid{grid-template-columns: repeat(2,1fr);} }
+    @media (max-width:420px){ .grid{grid-template-columns: 1fr;} }
+
+    .item{
+      cursor:pointer;
+      transition:.15s transform, .15s border-color;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .item:hover{transform: translateY(-2px)}
+    .item.active{
+      border-color: rgba(34,197,94,.6);
+      box-shadow: 0 0 0 3px rgba(34,197,94,.15);
+    }
+    .item img{width:100%;height:180px;object-fit:cover;display:block}
+    .item .meta{
+      padding:10px;
+      display:flex;justify-content:space-between;gap:10px;align-items:center;
+    }
+    .item .meta b{font-size:13px}
+    .item .meta span{font-size:12px;color:var(--muted)}
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width:900px){ .two-col{grid-template-columns:1fr;} }
+
+    .form{
+      padding:16px;
+    }
+    label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+    input, textarea, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:90px;resize:vertical}
+    .form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media (max-width:520px){ .form .row{grid-template-columns:1fr;} }
+
+    .note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:12px;line-height:1.6;
+    }
+
+    .footer{
+      margin:18px 0 6px;
+      color:rgba(233,239,255,.55);
+      font-size:12px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+       <div class="logo">
+  <img src="logo.png" alt="">
+</div>
+        <div>
+          <h1>জমজম থ্রি পিস</h1>
+          <p>স্টাইলিশ • কম্ফোর্টেবল • বাজেট ফ্রেন্ডলি</p>
+        </div>
+      </div>
+      <a class="btn btn-outline" href="#order">অর্ডার করুন</a>
+    </div>
+
+    <section class="hero">
+      <div class="card hero-left">
+        <div class="badge">🔥 নতুন কালেকশন • সীমিত স্টক</div>
+        <h2 class="headline">প্রিমিয়াম ডিজাইনের থ্রি পিস — একদম ফ্রেশ লুক!</h2>
+        <p class="sub">
+          আপনার পছন্দমতো ডিজাইন সিলেক্ট করুন, তারপর এক ক্লিকেই অর্ডার কনফার্ম।
+          <br/>✅ ক্যাশ অন ডেলিভারি।
+        </p>
+
+        <div class="price-row">
+          <div class="price">মাত্র ৯৫০৳</div>
+          <div class="strike">১১৫০৳</div>
+          <div class="pill">ফ্রি কনসাল্টিং</div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#designs">ডিজাইন দেখুন</a>
+          <a class="btn btn-outline" href="#order">WhatsApp অর্ডার</a>
+        </div>
+
+        <div class="note">
+          📌 নোট: অর্ডার করার সময় আপনার <b>ডিজাইন নাম্বার</b> নির্বাচন করা থাকলে দ্রুত কনফার্ম করা যায়।
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="preview">
+          <span class="tag" id="selectedTag">Selected: Design 1 (Blue Floral)</span>
+          <img id="mainImage" src="1000004552.jpg" alt="Selected design">
+        </div>
+        <div class="mini">
+          <div>✅ কাপড়: আরামদায়ক<br/>✅ সেট: থ্রি পিস</div>
+          <div>🚚 ডেলিভারি: দ্রুত<br/>📞 সাপোর্ট: WhatsApp</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-title" id="designs">
+      <b>🎨 ডিজাইন/কালার সিলেক্ট করুন</b>
+      <small>যেটা সিলেক্ট করবেন সেটাই অর্ডারে যাবে</small>
+    </div>
+
+    <section class="grid" id="gallery">
+      <!-- Cards injected by JS -->
+    </section>
+
+    <section class="two-col" id="order">
+      <div class="card form">
+        <h3 style="margin:0 0 6px;font-size:16px;">🧾 অর্ডার ফর্ম</h3>
+        <p style="margin:0;color:var(--muted);font-size:12px;line-height:1.5">
+          নিচের তথ্যগুলো দিন — আমরা দ্রুত কনফার্ম করে দেবো।
+        </p>
+
+        <label>আপনার নাম</label>
+        <input id="name" placeholder="যেমন: আকাশ" />
+
+        <div class="row">
+          <div>
+            <label>মোবাইল নাম্বার</label>
+            <input id="phone" placeholder="01XXXXXXXXX" />
+          </div>
+          <div>
+            <label>ডিজাইন সিলেক্টেড</label>
+            <select id="designSelect"></select>
+          </div>
+        </div>
+
+        <label>পূর্ণ ঠিকানা</label>
+        <textarea id="address" placeholder="গ্রাম/এলাকা, থানা, জেলা"></textarea>
+
+        <label>নোট (ঐচ্ছিক)</label>
+        <input id="note" placeholder="যেমন: দ্রুত পাঠাবেন / অন্য কালার চাই" />
+
+        <div class="cta-row" style="margin-top:12px">
+          <button class="btn btn-primary" onclick="orderWhatsApp()">✅ WhatsApp এ অর্ডার পাঠান</button>
+          <button class="btn btn-outline" onclick="copyOrder()">📋 কপি করুন</button>
+        </div>
+
+        <div class="note" id="copyMsg" style="display:none;color:#bfe9c9;">✅ অর্ডার টেক্সট কপি হয়েছে!</div>
+      </div>
+
+      <div class="card" style="padding:16px">
+        <h3 style="margin:0 0 10px;font-size:16px;">⭐ কেন এখান থেকে নিবেন?</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--muted);line-height:1.8;font-size:13px">
+          <li>একদম ট্রেন্ডি ডিজাইন ও কালার</li>
+          <li>ছবি অনুযায়ী প্রোডাক্ট দেওয়ার চেষ্টা</li>
+          <li>WhatsApp এ দ্রুত কনফার্ম</li>
+          <li>একাধিক ডিজাইন থাকলে একসাথে অর্ডার নিতে পারবেন</li>
+        </ul>
+
+        <div style="margin-top:14px;padding:12px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);color:var(--muted);font-size:12px;line-height:1.6">
+          📍ডেলিভারি চার্জ:- ঢাকার ভিতরে ৮০ টাকা এবং ঢাকার বাহিরে ১৩০ টাকা। 
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">© Melvia - 2026 </div>
+  </div>
+
+  <script>
+    // ✅ তোমার WhatsApp নাম্বার এখানে বসাও (country code সহ)
+    const YOUR_WHATSAPP_NUMBER = "8801310903022";
+
+    // ✅ তোমার দেওয়া ছবাগুলোর ফাইল নাম
+    // (যদি তুমি অন্য নামে রাখো, এখানে বদলাবে)
+    const designs = [
+      { id: 1, name: "Design 1 (Blue Floral)", img: "1000004552.jpg" },
+      { id: 2, name: "Design 2 (Black Stripe Floral)", img: "1000004553.jpg" },
+      { id: 3, name: "Design 3 (Turquoise Floral)", img: "1000004554.jpg" },
+      { id: 4, name: "Design 4 (Dark Geometric)", img: "1000004555.png" },
+      { id: 5, name: "Design 5 (Beige Pastel)", img: "1000004556.png" },
+      { id: 6, name: "Design 6 (Rose Pink)", img: "1000004557.jpg" },
+      { id: 7, name: "Design 7 (Grey Blue)", img: "1000004558.jpg" },
+    ];
+
+    let selected = designs[0];
+
+    const gallery = document.getElementById("gallery");
+    const mainImage = document.getElementById("mainImage");
+    const selectedTag = document.getElementById("selectedTag");
+    const designSelect = document.getElementById("designSelect");
+
+    function renderGallery(){
+      gallery.innerHTML = "";
+      designs.forEach(d => {
+        const card = document.createElement("div");
+        card.className = "card item" + (d.id === selected.id ? " active" : "");
+        card.onclick = () => selectDesign(d.id);
+
+        card.innerHTML = `
+          <img src="${d.img}" alt="${d.name}">
+          <div class="meta">
+            <b>${d.name}</b>
+            <span>#${d.id}</span>
+          </div>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function renderSelect(){
+      designSelect.innerHTML = "";
+      designs.forEach(d=>{
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${d.name}`;
+        if(d.id === selected.id) opt.selected = true;
+        designSelect.appendChild(opt);
+      });
+
+      designSelect.addEventListener("change", (e)=>{
+        selectDesign(Number(e.target.value));
+      });
+    }
+
+    function selectDesign(id){
+      selected = designs.find(d => d.id === id) || designs[0];
+      mainImage.src = selected.img;
+      selectedTag.textContent = `Selected: ${selected.name}`;
+      // sync select
+      if(designSelect.value !== String(selected.id)) designSelect.value = String(selected.id);
+      renderGallery();
+    }
+
+    function buildOrderText(){
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const note = document.getElementById("note").value.trim();
+
+      return `অর্ডার কনফার্ম করতে চাই ✅
+পণ্য: জমজম থ্রি পিস
+দাম: ৯৫০৳
+ডিজাইন: ${selected.name}
+
+নাম: ${name || "-"}
+মোবাইল: ${phone || "-"}
+ঠিকানা: ${address || "-"}
+
+নোট: ${note || "-"}`;
+    }
+
+    function orderWhatsApp(){
+      const text = encodeURIComponent(buildOrderText());
+      const url = `https://wa.me/${YOUR_WHATSAPP_NUMBER}?text=${text}`;
+      window.open(url, "_blank");
+    }
+
+    function copyOrder(){
+      const text = buildOrderText();
+      navigator.clipboard.writeText(text).then(()=>{
+        const msg = document.getElementById("copyMsg");
+        msg.style.display = "block";
+        setTimeout(()=> msg.style.display="none", 1800);
+      });
+    }
+
+    // init
+    renderGallery();
+    renderSelect();
+  </script>
+</body>
+</html>
